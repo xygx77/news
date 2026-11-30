@@ -212,6 +212,15 @@ def _a50_line(draft: MorningDraft) -> str:
     return f"盘前风向标：{fact.label} {fact.value}{change}{note}"
 
 
+def _ashare_note(draft: MorningDraft) -> str:
+    """Explain the A-share block on rest days instead of dropping the section."""
+    note = draft.notes.get("ashare_note", "").strip()
+    if draft.trading.is_trading:
+        return note
+    rest_day = "今日休市，以上为上一交易日收盘数据。"
+    return f"{note} {rest_day}".strip() if note else rest_day
+
+
 def _values(draft: MorningDraft) -> Mapping[str, str]:
     ashare = _with_placeholders(
         [fact for fact in draft.facts if fact.group == "ashare"],
@@ -250,9 +259,12 @@ def _values(draft: MorningDraft) -> Mapping[str, str]:
         "WEEKDAY_CN": _escape(draft.weekday_cn),
         "DATE_ISO": _escape(draft.report_day.isoformat()),
         "TRADING_STATUS": _escape(draft.trading_status),
-        "ASHARE_LABEL": _escape(
-            "上一交易日收盘" if draft.trading.is_trading else "今日休市"
-        ),
+        # The sector section is only rendered on trading days, so the trailing
+        # sections shift up by one heading when the market is closed.
+        "POLICY_NO": "六" if draft.trading.is_trading else "五",
+        "CALENDAR_NO": "七" if draft.trading.is_trading else "六",
+        "RISK_NO": "八" if draft.trading.is_trading else "七",
+        "ASHARE_LABEL": _escape("上一交易日收盘"),
         "ASHARE_ROWS": render_fact_rows(
             ashare, ("label", "value", "change", "note")
         ),
@@ -261,7 +273,7 @@ def _values(draft: MorningDraft) -> Mapping[str, str]:
         "BREADTH": _escape(
             f"全市场{breadth}" if breadth else "全市场涨跌家数暂缺"
         ),
-        "ASHARE_NOTE": _escape(draft.notes.get("ashare_note", "")),
+        "ASHARE_NOTE": _escape(_ashare_note(draft)),
         "RATE_ROWS": render_fact_rows(rates, ("label", "value", "change", "note")),
         "RATE_SOURCES": _source_links(rates),
         "RATE_NOTE": _escape(draft.notes.get("rate_note", "")),

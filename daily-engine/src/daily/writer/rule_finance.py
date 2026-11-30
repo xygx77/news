@@ -566,7 +566,7 @@ def build_morning_draft(
     else:
         trading_status = (
             f"今日休市（北京时间 {report_day.isoformat()}），"
-            "仅保留海外市场、利率汇率、商品与风险提示。"
+            "A 股为上一交易日收盘，海外市场为刚结束的美股交易日。"
         )
     if not trading.verified:
         trading_status += "（节假日未校验）"

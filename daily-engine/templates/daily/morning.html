@@ -362,7 +362,6 @@
       </div>
     </section>
 
-    <!-- if:trading_day -->
     <section class="flow-block">
       <h2>一、A股主要指数（{{ASHARE_LABEL}}）</h2>
       <table>
@@ -376,7 +375,6 @@
       </table>
       <p>两市成交额 <strong>{{TURNOVER}}</strong>；{{BREADTH}}。{{ASHARE_NOTE}}</p>
     </section>
-    <!-- endif -->
 
     <section class="flow-block">
       <h2>二、利率与汇率</h2>
@@ -425,12 +423,12 @@
     <!-- endif -->
 
     <section class="flow-block">
-      <h2>六、政策与宏观数据</h2>
+      <h2>{{POLICY_NO}}、政策与宏观数据</h2>
       {{POLICY_CONTENT}}
     </section>
 
     <section class="flow-block">
-      <h2>七、今日财经日历</h2>
+      <h2>{{CALENDAR_NO}}、今日财经日历</h2>
       <table>
         <thead>
           <tr><th>时间（北京时间）</th><th>数据 / 事件</th><th>类型</th></tr>
@@ -443,7 +441,7 @@
     </section>
 
     <section class="flow-block">
-      <h2>八、风险提示</h2>
+      <h2>{{RISK_NO}}、风险提示</h2>
       <div class="callout">
         <div class="callout-title">重点关注</div>
         <ul>

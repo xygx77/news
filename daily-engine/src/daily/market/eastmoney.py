@@ -78,6 +78,26 @@ def _format_change(raw: Any) -> tuple[str | None, float | None, str | None, str]
     return f"{value:+.2f}%", value, "pct", _direction(value)
 
 
+def _change_from_previous_close(
+    last: float | None, raw_previous: Any
+) -> tuple[str | None, float | None, str | None, str]:
+    """Derive the change from the previous close.
+
+    EastMoney zeroes ``f3`` before the opening bell (and for a short while after
+    a session rolls over), which used to print a misleading ``+0.00%`` on pages
+    generated pre-open. ``f18`` keeps the previous close, so the real move can
+    be recomputed.
+    """
+    try:
+        previous = float(raw_previous)
+    except (TypeError, ValueError):
+        return None, None, None, "unknown"
+    if not last or previous <= 0:
+        return None, None, None, "unknown"
+    value = round((last - previous) / previous * 100, 2)
+    return f"{value:+.2f}%", value, "pct", _direction(value)
+
+
 def parse_ulist(
     payload: dict[str, Any],
     *,
@@ -103,6 +123,10 @@ def parse_ulist(
             value = f"{value_num:.2f}"
             status = "ok"
         change, change_num, change_unit, direction = _format_change(row.get("f3"))
+        if change_num in (None, 0):
+            fallback = _change_from_previous_close(value_num, row.get("f18"))
+            if fallback[1] is not None:
+                change, change_num, change_unit, direction = fallback
         facts.append(
             Fact(
                 id=f"{group}:{code}",
@@ -186,7 +210,7 @@ async def fetch_quotes(
         ULIST_URL,
         params={
             "fltt": 2,
-            "fields": "f2,f3,f6,f12,f14",
+            "fields": "f2,f3,f6,f12,f14,f18",
             "secids": ",".join(secids),
         },
     )

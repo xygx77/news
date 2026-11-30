@@ -26,8 +26,8 @@ def test_fill_placeholders_escapes_nothing_but_rejects_leftovers():
 
 def test_morning_template_has_condition_markers():
     text = (ROOT / "templates/daily/morning.html").read_text(encoding="utf-8")
-    assert text.count("<!-- if:trading_day -->") == 2
-    assert text.count("<!-- endif -->") == 2
+    assert text.count("<!-- if:trading_day -->") == 1
+    assert text.count("<!-- endif -->") == 1
     assert "{{ASHARE_ROWS}}" in text and "{{SECTOR_BOXES}}" in text
 
 
@@ -48,7 +48,7 @@ def test_render_morning_golden(tmp_path):
     assert "{{" not in actual and "{%" not in actual
 
 
-def test_render_morning_omits_ashare_on_holiday(tmp_path):
+def test_render_morning_keeps_ashare_rows_on_holiday(tmp_path):
     from tests.daily.factories import fixed_morning_draft
 
     draft = fixed_morning_draft()
@@ -58,10 +58,6 @@ def test_render_morning_omits_ashare_on_holiday(tmp_path):
         previous=date(2026, 11, 4),
         verified=True,
     )
-    draft.trading_status = (
-        f"今日休市（北京时间 {draft.report_day.isoformat()}），"
-        "仅保留海外市场、利率汇率、商品与风险提示。"
-    )
     out = tmp_path / "morning.html"
     render_morning(
         draft,
@@ -69,10 +65,16 @@ def test_render_morning_omits_ashare_on_holiday(tmp_path):
         output_path=out,
     )
     text = out.read_text(encoding="utf-8")
-    assert "一、A股主要指数" not in text
+    assert "一、A股主要指数（上一交易日收盘）" in text
+    assert "今日休市，以上为上一交易日收盘数据。" in text
     assert "五、热点板块与异动解析" not in text
     assert "四、隔夜海外市场" in text
-    assert "今日休市" in text
+    # The sector section is dropped on holidays, so the tail sections shift up
+    # and the numbering stays continuous.
+    assert "五、政策与宏观数据" in text
+    assert "六、今日财经日历" in text
+    assert "七、风险提示" in text
+    assert "六、政策与宏观数据" not in text
 
 
 def test_render_policy_sections_and_sector_catalyst(tmp_path):

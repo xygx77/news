@@ -62,6 +62,30 @@ def test_parse_ulist_marks_missing_value():
     assert fact.value_num is None
 
 
+def test_parse_ulist_derives_change_from_previous_close():
+    """Pre-open EastMoney zeroes f3; f18 keeps the previous close."""
+    payload = {
+        "data": {
+            "diff": [
+                {"f12": "000001", "f14": "上证指数", "f2": 3606.49, "f3": 0, "f18": 3476.88}
+            ]
+        }
+    }
+    fact = parse_ulist(payload, group="ashare", as_of="上一交易日收盘")[0]
+    assert fact.value == "3606.49"
+    assert fact.change == "+3.73%"
+    assert fact.change_num == 3.73
+    assert fact.direction == "up"
+
+
+def test_parse_ulist_keeps_f3_without_previous_close():
+    payload = {
+        "data": {"diff": [{"f12": "CL00Y", "f14": "WTI原油", "f2": 78.4, "f3": 1.15}]}
+    }
+    fact = parse_ulist(payload, group="commodity", as_of="x")[0]
+    assert fact.change == "+1.15%"
+
+
 def test_parse_fred_csv_uses_last_two_observations():
     text = "observation_date,DGS10\n2026-11-03,4.91\n2026-11-04,4.95\n2026-11-05,.\n"
     fact = parse_fred_csv(text, label="美国 10 年期国债", series_id="DGS10")

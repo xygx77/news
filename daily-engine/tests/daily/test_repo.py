@@ -1,5 +1,5 @@
 import asyncio
-from datetime import date
+from datetime import date, timedelta
 
 import httpx
 
@@ -14,6 +14,20 @@ CSV_TEXT = "\n".join(
         "2026-11-06,,,,,,1.34,1.4,1.4",
     ]
 )
+
+
+def recent_csv() -> str:
+    """Fixings dated relative to today so the freshness window never expires."""
+    today = date.today()
+    return "\n".join(
+        [
+            "",
+            "日期,备注,国家,币种,期限,品种,FR001,FR007,FR014",
+            f"{today.isoformat()},,,,,,1.39,1.42,1.42",
+            f"{(today - timedelta(days=1)).isoformat()},,,,,,1.37,1.405,1.41",
+            f"{(today - timedelta(days=4)).isoformat()},,,,,,1.34,1.4,1.4",
+        ]
+    )
 
 
 def test_parse_reads_columns_and_sorts_by_date():
@@ -58,7 +72,7 @@ def test_build_repo_facts_hides_stale_fixings():
 def test_fetch_repo_fixings_parses_response():
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.host == "www.chinamoney.com.cn"
-        return httpx.Response(200, text=CSV_TEXT)
+        return httpx.Response(200, text=recent_csv())
 
     async def run():
         transport = httpx.MockTransport(handler)
