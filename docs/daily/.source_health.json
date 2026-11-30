@@ -23,7 +23,8 @@
   },
   "Industrysourcing激光频道": {
     "last_ok": "2026-11-30",
-    "consecutive_failures": 0
+    "consecutive_failures": 1,
+    "last_failure": "2026-11-30"
   },
   "European Optical Society": {
     "last_ok": "2026-11-30",
