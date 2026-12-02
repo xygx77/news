@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开盘前晨报 | 2026年12月3日</title>
+  <style>
+    :root {
+      --ink: #26282b;
+      --muted: #5f6b76;
+      --paper: #fff;
+      --bg: #eef0f2;
+      --accent: #1a3a5c;
+      --accent-2: #2e5d8c;
+      --accent-3: #8b5e34;
+      --table-head: var(--accent);
+      --rule: #b7c9d8;
+      --line: #dfe3e8;
+      --soft: #f3f6f8;
+      --callout-bg: #f0f4f8;
+      --blue: var(--accent);
+      --page-w: 210mm;
+      --page-h: 297mm;
+      --page-pad-top: 20mm;
+      --page-pad-x: 22mm;
+      --page-pad-bottom: 18mm;
+      --content-w: calc(var(--page-w) - var(--page-pad-x) * 2);
+      --content-h: calc(var(--page-h) - var(--page-pad-top) - var(--page-pad-bottom));
+      --column-gap: 36px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+      font-size: 10.5pt;
+      line-height: 1.72;
+    }
+    body { padding: 14px 0 18px; overflow-x: hidden; }
+    #source {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      width: var(--content-w);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #pages {
+      counter-reset: source-item;
+      display: grid;
+      grid-template-columns: repeat(var(--page-columns, 1), max-content);
+      justify-content: center;
+      align-items: start;
+      gap: 14px 18px;
+      padding: 0 12px;
+    }
+    .viewer-tools {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: max-content;
+      margin: 0;
+      padding: 3px;
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid #d7dce5;
+      border-radius: 5px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .1);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(-8px);
+      transition: opacity .16s ease, transform .16s ease;
+    }
+    .viewer-tools.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .viewer-tools button {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 1px solid #c6cfdd;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--accent);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .viewer-tools button:hover { background: var(--soft); }
+    .viewer-tools output {
+      min-width: 38px;
+      color: #303846;
+      font-size: 11px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .page-frame { width: var(--page-w); height: var(--page-h); margin: 0; }
+    .page {
+      width: var(--page-w);
+      height: var(--page-h);
+      margin: 0;
+      padding: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom);
+      background: var(--paper);
+      border: 1px solid #dedede;
+      box-shadow: 0 1px 1px rgba(0,0,0,.05), 0 10px 34px rgba(0,0,0,.14);
+      position: relative;
+      overflow: hidden;
+      transform: scale(var(--page-scale, 1));
+      transform-origin: top left;
+    }
+    .page-content {
+      width: var(--content-w);
+      height: var(--content-h);
+      overflow: hidden;
+    }
+    .folio {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 9mm;
+      color: #888;
+      font-size: 9pt;
+      text-align: center;
+    }
+    .doc-flow {
+      width: var(--content-w);
+      background: var(--paper);
+      counter-reset: source-item;
+    }
+    .column-flow {
+      height: var(--content-h);
+      column-width: var(--content-w);
+      column-gap: var(--column-gap);
+      column-fill: auto;
+    }
+    .measure-flow {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .page-slice {
+      transform: translateX(calc(var(--slice-index) * -1 * (var(--content-w) + var(--column-gap))));
+      transform-origin: top left;
+    }
+    h1, h2, h3 {
+      color: var(--blue);
+      line-height: 1.28;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    h1 { font-size: 22pt; margin: 1mm 0 2.5mm; }
+    h2 { font-size: 15pt; padding-bottom: 3pt; border-bottom: 1px solid var(--rule); margin: 7mm 0 4mm; }
+    h3 { font-size: 12pt; margin: 5mm 0 2.5mm; }
+    .doc-flow > .flow-block:first-child h2,
+    .doc-flow > .flow-block:first-child h3 { margin-top: 0; }
+    p { margin: 0 0 3.5mm; text-align: justify; text-justify: inter-ideograph; }
+    ul, ol { margin: 2mm 0 4mm 0; padding-left: 16pt; }
+    li { margin: 0 0 2mm; }
+    table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 9.2pt; line-height: 1.5; break-inside: auto; page-break-inside: auto; }
+    thead { display: table-header-group; }
+    tfoot { display: table-footer-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    th { background: var(--table-head); color: #fff; text-align: left; font-weight: 700; padding: 2.8mm 2.4mm; }
+    td { padding: 2.4mm 2.4mm; vertical-align: top; border-bottom: 1px solid #e7e7e7; }
+    tbody tr:nth-child(even) td { background: var(--soft); }
+    tbody tr:last-child td { border-bottom: 1.4px solid #303030; }
+    caption {
+      caption-side: bottom;
+      color: var(--muted);
+      font-size: 8.6pt;
+      padding-top: 1.5mm;
+      text-align: left;
+    }
+    .title-block { border-top: 2.5px solid var(--accent); padding-top: 4mm; margin-bottom: 2mm; }
+    .report-kicker { color: var(--accent-2); font-size: 8.8pt; font-weight: 700; margin-bottom: 1mm; letter-spacing: 0.5pt; }
+    .subtitle { color: var(--blue); font-size: 13pt; font-weight: 700; line-height: 1.38; margin: 0 0 2.5mm; max-width: 145mm; }
+    .meta {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: #444;
+      display: grid;
+      font-size: 9pt;
+      gap: 2mm;
+      grid-template-columns: 1fr 1fr 1fr;
+      margin: 0 0 3mm;
+      padding: 2mm 0;
+      text-align: left;
+    }
+    .lead { font-size: 10.8pt; line-height: 1.72; margin-bottom: 4mm; }
+    .callout { border-left: 3px solid var(--blue); background: var(--callout-bg); padding: 3.5mm 4.5mm; margin: 4mm 0; }
+    .callout-title { font-weight: 700; color: var(--accent); margin-bottom: 1.5mm; font-size: 10.5pt; }
+    .callout.warn { border-left-color: #c9a44d; background: #fdf8ec; }
+    .small { font-size: 9pt; color: var(--muted); }
+    .source-item { counter-increment: source-item; color: #444; font-size: 8.6pt; line-height: 1.5; margin: 0 0 3mm; padding-left: 16pt; position: relative; }
+    .source-item::before { content: counter(source-item) "."; position: absolute; left: 0; top: 0; }
+    a { color: var(--blue); text-decoration: none; }
+    .tag { display: inline-block; padding: 0.8mm 2mm; border-radius: 2px; font-size: 8.5pt; font-weight: 700; margin-right: 2mm; }
+    .tag-up { background: #e8f5e9; color: #2e7d32; }
+    .tag-down { background: #ffebee; color: #c62828; }
+    .tag-flat { background: #f5f5f5; color: #616161; }
+    .highlight-box { background: var(--soft); padding: 3mm 4mm; margin: 3mm 0; border-radius: 2px; }
+    .doc-topbar { display: none; }
+
+    @page { size: A4; margin: var(--page-pad-top) var(--page-pad-x) var(--page-pad-bottom); }
+    @media print {
+      html, body { padding: 0; background: white; }
+      .viewer-tools { display: none; }
+      #pages { display: none !important; }
+      #source {
+        position: static;
+        visibility: visible;
+        pointer-events: auto;
+        width: auto;
+      }
+    }
+    /* ===== mobile-read: begin =====
+       Phones get a flowing article instead of the scaled A4 canvas: at 390px
+       wide the canvas is pinned to scale .58 (=> ~8px body text) and cropped
+       ~35px on both edges. Print and desktop keep the A4 paged view.
+       Keep this block byte-identical in morning.html and laser.html. */
+    @media screen and (max-width: 820px) {
+      html, body {
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-text-size-adjust: 100%;
+      }
+      body { padding: 0 0 32px; }
+
+      #pages, .viewer-tools, .folio { display: none; }
+
+      .doc-topbar {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        max-width: 760px;
+        margin: 12px auto 0;
+        padding: 0 19px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .doc-topbar a { color: var(--accent-2); text-decoration: none; }
+      .doc-topbar a:hover,
+      .doc-topbar a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      #source {
+        position: static;
+        left: auto;
+        top: auto;
+        width: auto;
+        max-width: 760px;
+        visibility: visible;
+        pointer-events: auto;
+        margin: 10px auto 0;
+        padding: 20px 18px 26px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow-wrap: anywhere;
+      }
+
+      h1 { font-size: 25px; margin: 2px 0 8px; }
+      h2 { font-size: 19px; margin: 26px 0 12px; padding-bottom: 6px; }
+      h3 { font-size: 16.5px; margin: 20px 0 8px; }
+      p { margin: 0 0 14px; }
+      ul, ol { margin: 8px 0 14px; padding-left: 20px; }
+      li { margin: 0 0 8px; }
+
+      .title-block { padding-top: 12px; margin-bottom: 8px; }
+      .report-kicker { font-size: 12px; margin-bottom: 4px; }
+      .subtitle { font-size: 17px; margin: 0 0 10px; max-width: none; }
+      .meta {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        font-size: 13px;
+        padding: 8px 0;
+        margin: 0 0 14px;
+      }
+      .lead { font-size: 16px; }
+      .small { font-size: 13px; }
+      .callout { padding: 14px 16px; margin: 16px 0; }
+      .callout-title { font-size: 15px; margin-bottom: 6px; }
+      .highlight-box { padding: 12px 14px; margin: 12px 0; }
+      .source-item { font-size: 13px; }
+      .tag { font-size: 12px; }
+      .laser-item { margin-bottom: 20px; }
+      .laser-item h3 { font-size: 16.5px; line-height: 1.5; }
+
+      table {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 10px 0 14px;
+      }
+      th, td { padding: 8px 6px; overflow-wrap: anywhere; }
+      th { font-size: 13px; white-space: nowrap; }
+      table .tag { white-space: nowrap; }
+      caption { font-size: 12.5px; padding-top: 6px; }
+    }
+    /* ===== mobile-read: end ===== */
+  </style>
+</head>
+<body>
+  <nav class="viewer-tools" aria-label="预览缩放">
+    <button type="button" data-zoom="out" title="缩小" aria-label="缩小">−</button>
+    <output id="zoom-value" aria-live="polite">100%</output>
+    <button type="button" data-zoom="in" title="放大" aria-label="放大">+</button>
+    <button type="button" data-zoom="reset" title="适合宽度" aria-label="适合宽度">↺</button>
+  </nav>
+
+  <nav class="doc-topbar" aria-label="返回首页">
+    <a href="../index.html">← 每日简报</a>
+  </nav>
+
+  <main id="source" class="doc-flow">
+    <section class="flow-block title-block">
+      <p class="report-kicker">每日市场前瞻</p>
+      <h1>开盘前晨报</h1>
+      <p class="subtitle">2026年12月3日 | 星期四</p>
+      <div class="meta">
+        <span>编制日期：2026-12-03</span>
+        <span>市场：A股 / 港股 / 美股</span>
+        <span>信息来源：公开数据整理</span>
+      </div>
+    </section>
+
+    <section class="flow-block">
+      <div class="callout warn">
+        <div class="callout-title">交易状态提示</div>
+        <p style="margin:0;">今日为交易日（北京时间 2026-12-03），A 股数据为上一交易日收盘，海外数据为刚结束的美股交易日。</p>
+      </div>
+    </section>
+
+    <section class="flow-block">
+      <h2>核心要点</h2>
+      <div class="callout">
+        <div class="callout-title">今日导读</div>
+        <ul>
+          <li>A 股收盘：上证指数 3667.76（+0.40%），深证成指 11062.43（+0.55%），创业板指 2484.30（+0.62%），科创50 1397.74（+1.90%），沪深300 4076.09（-0.15%）。全市场上涨 3695 家、下跌 1526 家、平盘 163 家。</li>
+          <li>美股三大指数涨跌不一，道琼斯 51257.32（+0.63%），标普500 7401.26（-0.04%），纳斯达克 24689.01（-0.45%）。</li>
+          <li>商品与汇率：WTI 原油 87.49（+1.25%），布伦特原油 95.80（+1.07%），COMEX 黄金 3685.00（+1.58%），COMEX 白银 44.73（+3.37%），美元指数 104.85（+0.11%）。</li>
+          <li>美国11月ADP就业人数增加7.6万人 不及市场预期</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="flow-block">
+      <h2>一、A股主要指数（上一交易日收盘）</h2>
+      <table>
+        <thead>
+          <tr><th>指数</th><th>收盘点位</th><th>涨跌幅</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+                    <tr><td>上证指数</td><td>3667.76</td><td><span class="tag tag-up">+0.40%</span></td><td></td></tr>
+          <tr><td>深证成指</td><td>11062.43</td><td><span class="tag tag-up">+0.55%</span></td><td></td></tr>
+          <tr><td>创业板指</td><td>2484.30</td><td><span class="tag tag-up">+0.62%</span></td><td></td></tr>
+          <tr><td>科创50</td><td>1397.74</td><td><span class="tag tag-up">+1.90%</span></td><td></td></tr>
+          <tr><td>沪深300</td><td>4076.09</td><td><span class="tag tag-down">-0.15%</span></td><td></td></tr>
+        </tbody>
+        <caption>数据来源：<a href="https://quote.eastmoney.com/">东方财富</a></caption>
+      </table>
+      <p>两市成交额 <strong>18182.76 亿元</strong>；全市场上涨 3695 家、下跌 1526 家、平盘 163 家。A股市场整体表现稳定，上证指数小幅上涨</p>
+    </section>
+
+    <section class="flow-block">
+      <h2>二、利率与汇率</h2>
+      <table>
+        <thead>
+          <tr><th>品种</th><th>最新价 / 收益率</th><th>变动</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+                    <tr><td>美元指数</td><td>104.85</td><td><span class="tag tag-up">+0.11%</span></td><td></td></tr>
+          <tr><td>美元兑离岸人民币</td><td>6.66</td><td><span class="tag tag-down">-0.02%</span></td><td></td></tr>
+          <tr><td>欧元/美元</td><td>1.08</td><td><span class="tag tag-down">-0.18%</span></td><td></td></tr>
+          <tr><td>英镑/美元</td><td>1.30</td><td><span class="tag tag-down">-0.03%</span></td><td></td></tr>
+          <tr><td>美元/日元</td><td>160.82</td><td><span class="tag tag-down">-0.01%</span></td><td></td></tr>
+          <tr><td>美国 2 年期国债</td><td>4.84%</td><td><span class="tag tag-up">+10BP</span></td><td></td></tr>
+          <tr><td>美国 10 年期国债</td><td>5.06%</td><td><span class="tag tag-up">+13BP</span></td><td></td></tr>
+          <tr><td>美国 30 年期国债</td><td>5.41%</td><td><span class="tag tag-up">+10BP</span></td><td></td></tr>
+          <tr><td>中国 10 年期国债</td><td>1.55%</td><td><span class="tag tag-down">-1.2BP</span></td><td></td></tr>
+          <tr><td>中国 30 年期国债</td><td>2.04%</td><td><span class="tag tag-down">-0.9BP</span></td><td></td></tr>
+          <tr><td>银行间回购 FR001（隔夜）</td><td>1.29%</td><td><span class="tag tag-down">-8.0BP</span></td><td>中国货币网 · 数据截至 2026-12-02</td></tr>
+          <tr><td>银行间回购 FR007（7 天）</td><td>1.33%</td><td><span class="tag tag-down">-7.0BP</span></td><td>中国货币网 · 数据截至 2026-12-02</td></tr>
+          <tr><td>美元兑人民币中间价</td><td>6.7079</td><td><span class="tag tag-up">+0.01%</span></td><td></td></tr>
+        </tbody>
+        <caption>数据来源：<a href="https://quote.eastmoney.com/">东方财富</a>、<a href="https://fred.stlouisfed.org/series/DGS2">FRED</a>、<a href="https://fred.stlouisfed.org/series/DGS10">FRED</a>、<a href="https://fred.stlouisfed.org/series/DGS30">FRED</a>、<a href="https://yield.chinabond.com.cn/">中国债券信息网</a>、<a href="https://www.chinamoney.com.cn/chinese/bkfrr/">中国外汇交易中心</a>、<a href="https://www.chinamoney.com.cn/chinese/bkccpr/">中国外汇交易中心</a></caption>
+      </table>
+      <p>美国国债利率上升，中国国债利率下降</p>
+    </section>
+
+    <section class="flow-block">
+      <h2>三、大宗商品</h2>
+      <table>
+        <thead>
+          <tr><th>品种</th><th>最新价</th><th>涨跌</th><th>驱动因素</th></tr>
+        </thead>
+        <tbody>
+                    <tr><td>WTI 原油</td><td>87.49</td><td><span class="tag tag-up">+1.25%</span></td><td>中国组建特种化工国家队。（东方财富要闻）</td></tr>
+          <tr><td>布伦特原油</td><td>95.80</td><td><span class="tag tag-up">+1.07%</span></td><td>中国组建特种化工国家队。（东方财富要闻）</td></tr>
+          <tr><td>COMEX 黄金</td><td>3685.00</td><td><span class="tag tag-up">+1.58%</span></td><td>日前，六大国有 银行 密集披露股票回购增持贷款进展，其中，中、农、工、建四大行合同及额度承诺合计 约6000亿元 。（东方财富要闻）</td></tr>
+          <tr><td>COMEX 白银</td><td>44.73</td><td><span class="tag tag-up">+3.37%</span></td><td>（界面新闻）</td></tr>
+          <tr><td>COMEX 铜</td><td>5.66</td><td><span class="tag tag-up">+1.26%</span></td><td>杭州锦江集团遭证监会立案， 焦作万方 、 德力股份 同步公告。（东方财富要闻）</td></tr>
+        </tbody>
+        <caption>数据来源：<a href="https://quote.eastmoney.com/">东方财富</a></caption>
+      </table>
+      <p>原油、黄金、白银等商品价格普遍上涨</p>
+    </section>
+
+    <section class="flow-block">
+      <h2>四、隔夜海外市场</h2>
+      <p class="small">盘前风向标：富时中国A50期指 13009.43，+0.17%，新浪 · 连续合约</p>
+      <h3>美股</h3>
+      <p>美股三大指数涨跌不一，道琼斯 51257.32（+0.63%），标普500 7401.26（-0.04%），纳斯达克 24689.01（-0.45%）。 美股市场在昨日低开后震荡整理，科技股表现疲弱，芯片股普遍下跌，市场对经济数据及政策预期保持谨慎。</p>
+      <h3>欧洲</h3>
+      <p>欧洲主要指数收涨，德国 DAX 25801.24（+0.95%），英国富时100 10924.10（+1.29%），法国 CAC40 8359.09（+1.72%），欧洲斯托克50 6210.59（+1.19%）。 欧洲股市在昨日普遍上涨，德国DAX指数涨幅显著，主要受到能源股的推动，同时，投资者关注欧洲天然气库存降至低位的风险。</p>
+      <h3>亚太</h3>
+      <p>亚太主要指数涨跌不一，恒生指数 22663.35（-0.60%），日经225 60632.73（+0.46%），韩国 KOSPI 5348.86（+1.22%）。 亚太股市在昨日多数上涨，日经225指数小幅上涨，市场关注中国政策及经济数据，同时，科技股表现强劲。</p>
+    </section>
+
+    
+    <section class="flow-block">
+      <h2>五、热点板块与异动解析</h2>
+      <div class="callout"><div class="callout-title">涨幅居前</div><ul><li>横向通用软件 <span class="tag tag-up">+5.79%</span><div class="small">催化剂：催化剂暂缺</div></li><li>其他数字媒体 <span class="tag tag-up">+5.14%</span><div class="small">催化剂：因年报虚假记载， 天山股份 股票将被ST 。（东方财富要闻）</div></li></ul></div><div class="callout warn"><div class="callout-title">跌幅居前</div><ul><li>钨 <span class="tag tag-down">-4.39%</span><div class="small">催化剂：催化剂暂缺</div></li><li>钴 <span class="tag tag-down">-3.76%</span><div class="small">催化剂：催化剂暂缺</div></li></ul></div>
+    </section>
+    
+
+    <section class="flow-block">
+      <h2>六、政策与宏观数据</h2>
+      <h3>政策</h3><ul><li><a href="http://stock.eastmoney.com/news/11215,202612023945647168.html">超6000亿元回购贷落地 大行把钱投给了谁？</a><br><span class="small">日前，六大国有 银行 密集披露股票回购增持贷款进展，其中，中、农、工、建四大行合同及额度承诺合计 约6000亿元 。（东方财富要闻）</span></li><li><a href="http://finance.eastmoney.com/news/1345,202612023945616457.html">美国11月ADP就业人数增加7.6万人 不及市场预期</a><br><span class="small">美国11月ADP就业人数增加7.（东方财富要闻）</span></li><li><a href="http://stock.eastmoney.com/news/11215,202612023945736051.html">因年报虚假记载 天山股份将被ST！增持公告来了</a><br><span class="small">因年报虚假记载， 天山股份 股票将被ST 。（东方财富要闻）</span></li><li><a href="http://stock.eastmoney.com/news/11231,202612023945678896.html">我国将全面提升基础教育质量水平 扭转唯分应试导向、更注重科技和人文教育协同</a><br><span class="small">中共中央办公厅、国务院办公厅发布《关于深入推进基础教育高质量发展的意见》（东方财富要闻）</span></li><li><a href="http://stock.eastmoney.com/news/11219,202612023945617454.html">特种化工国家队来了 兵器系资产率先划转</a><br><span class="small">中国组建特种化工国家队（东方财富要闻）</span></li></ul><h3>宏观数据与产业</h3><ul><li><a href="http://stock.eastmoney.com/news/11215,202612023945739558.html">5日大涨近40%！3天2板格尔软件澄清抗量子密码业务 实控人减持仍在进行</a><br><span class="small">伴随 网络安全 与量子概念板块走强， 格尔软件 股价走出强势反弹行情。（东方财富要闻）</span></li><li><a href="http://stock.eastmoney.com/news/11215,202612023945710184.html">12月才两天已花近7亿元！宁德时代9月来累计投入68亿元回购</a><br><span class="small">12月2日晚间， 宁德时代 （300750.（东方财富要闻）</span></li><li><a href="http://finance.eastmoney.com/news/1345,202612023945485350.html">近40亿股权作价入局！财通证券出手 参与省级AMC战略重组</a><br><span class="small">财通证券 全资子公司财通创新，计划以约218万元现金及作价近40亿元的股权，参与浙江省级AMC的战略重组。（东方财富要闻）</span></li><li><a href="https://www.jiemian.com/article/15402102.html">联合国粮农组织：全球农业生产率增速降至60年来最低水平</a><br><span class="small">联合国粮农组织发布《2026年粮食及农业状况》报告（界面新闻）</span></li><li><a href="https://www.jiemian.com/article/15402192.html">欧洲天然气库存降至多年低位</a><br><span class="small">德国、法国和荷兰面临较大的冬季补库压力（界面新闻）</span></li></ul><h3>公司公告与业绩预告</h3><ul><li><a href="http://stock.eastmoney.com/news/11215,202612023945562312.html">宁德时代：已回购2615.93万股 使用资金总额68.1亿元</a><br><span class="small">宁德时代 12月2日公告，截至2026年11月30日，公司通过深圳证券交易所股票交易系统以集中竞价交易方式累计回购公司A股股份22,861,516股，占公司同日…（东方财富要闻）</span></li><li><a href="http://finance.eastmoney.com/news/1345,202612023945553248.html">去年营收750亿元集团 遭证监会立案调查！两家A股公司最新公告</a><br><span class="small">杭州锦江集团遭证监会立案， 焦作万方 、 德力股份 同步公告。（东方财富要闻）</span></li><li><a href="http://finance.eastmoney.com/news/1345,202612023945466751.html">中低风险理财和债基也不“稳”了 产品精准分级呼声日盛</a><br><span class="small">债市调整的冲击渐近尾声，但关于“低风险理财亏钱”的市场讨论热度仍在攀升（东方财富要闻）</span></li><li><a href="http://finance.eastmoney.com/news/1345,202612023945531975.html">12月2日晚间沪深上市公司重大事项公告最新快递</a><br><span class="small">沪深两市多家上市公司12月2日晚间发布公司公告，以下为重要公告汇总。（东方财富要闻）</span></li><li><a href="https://www.jiemian.com/article/15402189.html">Discovery Loop完成12亿美元种子轮融资</a><br><span class="small">（界面新闻）</span></li></ul>
+    </section>
+
+    <section class="flow-block">
+      <h2>七、今日财经日历</h2>
+      <table>
+        <thead>
+          <tr><th>时间（北京时间）</th><th>数据 / 事件</th><th>类型</th></tr>
+        </thead>
+        <tbody>
+                    <tr><td>00:00</td><td>第二十四届广州国际汽车展览会</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>NVIDIA·GTC·华盛顿特区</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>2026(第二届)“人工智能+”产业生态大会</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>2026第九届Micro·LED显示技术和产业发展大会</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>2026·SUPERLINK</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>第七届热管理产业大会暨博览会</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>2026年上海国际汽车零配件、维修检测诊断设备及服务用品展览会</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>中国：库存:电解铝:保税区(报告期:2026年12月)</td><td>经济数据</td></tr>
+          <tr><td>00:00</td><td>黄仁勋将于12月3日出席美国国会参议院听证会</td><td></td></tr>
+          <tr><td>00:00</td><td>中国香港：香港:港口货物吞吐量:合计:当季同比(报告期:2026年09月)</td><td>经济数据</td></tr>
+          <tr><td>00:00</td><td>中国澳门：澳门:M2(报告期:2026年10月)</td><td>经济数据</td></tr>
+          <tr><td>00:00</td><td>商务部12月3日召开12月第1次例行新闻发布会</td><td></td></tr>
+          <tr><td>00:00</td><td>2027年度全国煤炭交易会</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>第三十三届中国国际电力设备及技术展览会(EP上海国际电力展)</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>CDCE国际数据中心及云计算产业展览会</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>2026中国(海南)国际热带农产品冬季交易会</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>DMP大湾区工博会</td><td>行业会议</td></tr>
+          <tr><td>00:00</td><td>卢森堡副首相兼外交、外贸大臣贝泰尔将访华并出席2026年郑州—卢森堡“空中丝绸之路”国际合作论坛</td><td>其他会议</td></tr>
+          <tr><td>17:30</td><td>英国:央行外币储备(报告期:2026年11月)</td><td>经济数据</td></tr>
+          <tr><td>18:00</td><td>欧盟:PPI:同比(报告期:2026年10月)</td><td>经济数据</td></tr>
+          <tr><td>21:30</td><td>美国:当周首次申请失业金人数:季调:初值(报告期:2026年11月)</td><td>经济数据</td></tr>
+          <tr><td>21:30</td><td>美国:四周移动平均首次申请失业金人数:季调:初值(报告期:2026年11月)</td><td>经济数据</td></tr>
+          <tr><td>23:00</td><td>美国:ISM:服务业PMI:库存:季调(报告期:2026年11月)</td><td>经济数据</td></tr>
+          <tr><td>23:00</td><td>美国:ISM:服务业PMI:供应商交付:季调(报告期:2026年11月)</td><td>经济数据</td></tr>
+          <tr><td>23:00</td><td>美国:ISM:服务业PMI:就业:季调(报告期:2026年11月)</td><td>经济数据</td></tr>
+          <tr><td>23:00</td><td>美国:ISM:服务业PMI:物价:季调(报告期:2026年11月)</td><td>经济数据</td></tr>
+          <tr><td>23:00</td><td>美国:ISM:服务业PMI:新订单:季调(报告期:2026年11月)</td><td>经济数据</td></tr>
+          <tr><td>23:00</td><td>美国:ISM:服务业PMI:季调(报告期:2026年11月)</td><td>经济数据</td></tr>
+        </tbody>
+        <caption>数据来源：<a href="https://data.eastmoney.com/cjrl/">东方财富财经日历</a></caption>
+      </table>
+    </section>
+
+    <section class="flow-block">
+      <h2>八、风险提示</h2>
+      <div class="callout">
+        <div class="callout-title">重点关注</div>
+        <ul>
+          <li>美国 10 年期国债单日变动 +13BP。</li><li>横向通用软件 涨幅 +5.79%，短期拥挤度较高，注意回调风险。</li><li>中低风险理财和债基也不“稳”了 产品精准分级呼声日盛（东方财富要闻）</li><li>美伊海峡交火烈度升级，日均需拦截10几架伊朗无人机，近期频繁“防御性”打击伊朗</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="small" style="margin-top:6mm;">机构观点，不构成投资建议。数据截至 2026-12-03 05:34（北京时间）。未获取项：无。</p>
+  </main>
+
+  <div id="pages" aria-label="分页文档"></div>
+
+  <script>
+    (() => {
+      const BASE_WIDTH = 794;
+      const BASE_HEIGHT = 1123;
+      const SIDE_GAP = 28;
+      const MIN_SCALE = 0.58;
+      const MAX_SCALE = 1.28;
+      const TWO_COLUMN_SCALE = 0.74;
+      // Must match the "mobile-read" media query in the stylesheet above.
+      const MOBILE_MAX_WIDTH = 820;
+      const mobileQuery = window.matchMedia(`(max-width: ${MOBILE_MAX_WIDTH}px)`);
+      const source = document.getElementById("source");
+      const pages = document.getElementById("pages");
+      const viewerTools = document.querySelector(".viewer-tools");
+      const zoomValue = document.getElementById("zoom-value");
+      let userScale = null;
+      let zoomToolsTimer = 0;
+
+      function createPage(index) {
+        const frame = document.createElement("div");
+        frame.className = "page-frame";
+        const page = document.createElement("article");
+        page.className = "page";
+        const content = document.createElement("div");
+        content.className = "page-content";
+        const slice = document.createElement("div");
+        slice.className = "doc-flow column-flow page-slice";
+        slice.style.setProperty("--slice-index", index);
+        slice.innerHTML = source.innerHTML;
+        const folio = document.createElement("div");
+        folio.className = "folio";
+        folio.textContent = String(index + 1);
+        content.appendChild(slice);
+        page.append(content, folio);
+        frame.appendChild(page);
+        pages.appendChild(frame);
+      }
+
+      function createMeasure() {
+        const measure = document.createElement("div");
+        measure.className = "doc-flow column-flow measure-flow";
+        measure.innerHTML = source.innerHTML;
+        document.body.appendChild(measure);
+        return measure;
+      }
+
+      function pageCountFor(measure) {
+        const contentHeight = document.querySelector(".page-content")?.clientHeight || measure.clientHeight;
+        const sourceHeight = source.scrollHeight;
+        return Math.max(1, Math.ceil(sourceHeight / contentHeight));
+      }
+
+      function paginate() {
+        pages.innerHTML = "";
+        const measure = createMeasure();
+        const count = pageCountFor(measure);
+        measure.remove();
+        for (let index = 0; index < count; index += 1) createPage(index);
+      }
+
+      function clamp(value, min, max) {
+        return Math.min(max, Math.max(min, value));
+      }
+
+      function fitScale() {
+        return Math.min(1, Math.max(MIN_SCALE, (window.innerWidth - SIDE_GAP) / BASE_WIDTH));
+      }
+
+      function pageColumns(scale) {
+        const twoColumnWidth = BASE_WIDTH * scale * 2 + 18 + SIDE_GAP;
+        return scale <= TWO_COLUMN_SCALE && pages.children.length > 1 && window.innerWidth >= twoColumnWidth ? 2 : 1;
+      }
+
+      function applyScale(scale) {
+        document.documentElement.style.setProperty("--page-scale", scale.toFixed(4));
+        document.documentElement.style.setProperty("--page-columns", pageColumns(scale));
+        document.querySelectorAll(".page-frame").forEach((frame) => {
+          frame.style.width = `${BASE_WIDTH * scale}px`;
+          frame.style.height = `${BASE_HEIGHT * scale}px`;
+        });
+        zoomValue.textContent = `${Math.round(scale * 100)}%`;
+      }
+
+      function fitPages() {
+        applyScale(userScale ?? fitScale());
+      }
+
+      function showZoomTools() {
+        viewerTools.classList.add("is-visible");
+        clearTimeout(zoomToolsTimer);
+        zoomToolsTimer = setTimeout(() => {
+          viewerTools.classList.remove("is-visible");
+        }, 1050);
+      }
+
+      function zoomBy(delta) {
+        if (mobileQuery.matches) return;
+        const current = userScale ?? fitScale();
+        userScale = clamp(current + delta, MIN_SCALE, MAX_SCALE);
+        applyScale(userScale);
+        showZoomTools();
+      }
+
+      function resetZoom() {
+        userScale = null;
+        fitPages();
+        showZoomTools();
+      }
+
+      function syncLayout() {
+        if (mobileQuery.matches) {
+          pages.innerHTML = "";
+          viewerTools.classList.remove("is-visible");
+          return;
+        }
+        paginate();
+        fitPages();
+      }
+
+      syncLayout();
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener("change", syncLayout);
+      } else if (mobileQuery.addListener) {
+        mobileQuery.addListener(syncLayout);
+      }
+      window.addEventListener("resize", () => {
+        if (!mobileQuery.matches) fitPages();
+      });
+      window.addEventListener("wheel", (event) => {
+        if (!event.ctrlKey && !event.metaKey) return;
+        if (mobileQuery.matches) return;
+        event.preventDefault();
+        zoomBy(event.deltaY > 0 ? -0.04 : 0.04);
+      }, { passive: false });
+      window.addEventListener("keydown", (event) => {
+        if (!event.ctrlKey && !event.metaKey) return;
+        if (event.key === "+" || event.key === "=") {
+          event.preventDefault();
+          zoomBy(0.08);
+        }
+        if (event.key === "-" || event.key === "_") {
+          event.preventDefault();
+          zoomBy(-0.08);
+        }
+        if (event.key === "0") {
+          event.preventDefault();
+          resetZoom();
+        }
+      });
+      viewerTools.addEventListener("click", (event) => {
+        const action = event.target?.dataset?.zoom;
+        if (action === "in") zoomBy(0.08);
+        if (action === "out") zoomBy(-0.08);
+        if (action === "reset") resetZoom();
+        event.target?.blur?.();
+      });
+      window.addEventListener("beforeprint", () => {
+        document.documentElement.style.setProperty("--page-scale", "1");
+        document.documentElement.style.setProperty("--page-columns", "1");
+        document.querySelectorAll(".page-frame").forEach((frame) => {
+          frame.style.width = "";
+          frame.style.height = "";
+        });
+      });
+      window.addEventListener("afterprint", fitPages);
+    })();
+  </script>
+</body>
+</html>
