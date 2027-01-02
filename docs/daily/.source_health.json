@@ -1,76 +1,76 @@
 {
   "jin10": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0
   },
   "wallstreetcn": {
     "last_ok": "2026-11-19",
-    "consecutive_failures": 31,
-    "last_failure": "2027-01-01"
+    "consecutive_failures": 32,
+    "last_failure": "2027-01-02"
   },
   "rss": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0
   },
   "激光制造网": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0,
     "last_failure": "2026-12-30"
   },
   "OFweek激光": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0
   },
   "Industrysourcing激光频道": {
-    "last_ok": "2026-12-31",
-    "consecutive_failures": 1,
+    "last_ok": "2027-01-02",
+    "consecutive_failures": 0,
     "last_failure": "2027-01-01"
   },
   "European Optical Society": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0,
     "last_failure": "2026-12-30"
   },
   "激光世界中文版": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0
   },
   "中国光学光电子行业协会": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0,
     "last_failure": "2026-12-28"
   },
   "Optics.org": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0
   },
   "Coherent": {
     "last_ok": "2026-11-17",
-    "consecutive_failures": 32,
-    "last_failure": "2027-01-01"
+    "consecutive_failures": 33,
+    "last_failure": "2027-01-02"
   },
   "IPG Photonics": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0
   },
   "Jenoptik": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0
   },
   "nLIGHT": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0
   },
   "大族激光": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0
   },
   "Lumentum": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0
   },
   "华工科技": {
-    "last_ok": "2027-01-01",
+    "last_ok": "2027-01-02",
     "consecutive_failures": 0,
     "last_failure": "2026-12-26"
   }
